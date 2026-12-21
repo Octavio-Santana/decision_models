@@ -16,9 +16,10 @@ notebooks/
   03_d1_omni_audio.ipynb       d1-Omni-2B: áudio: comando de voz e resposta de motorista com contexto
   04_d1_omni_imagem.ipynb      d1-Omni-2B imagem: classificação de cena e boxes de veículos em duas imagens
   05_d1_omni_pergunta_falada.ipynb  d1-Omni-2B áudio + imagem: pergunta gravada em áudio sobre uma imagem
+  06_d1_omni_extracao.ipynb    d1-Omni-2B extração: text/number/date, span, found, estado JSON, lote e o limite com mídia
 data/
   audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05
-  images/   imagens de teste (rodovia, pátio)
+  images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
 ```
 
 Os modelos ficam em `../llm_models/` (`d1-2b`, `d1-omni-2b`). Os notebooks os carregam por caminho relativo,
