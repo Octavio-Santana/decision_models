@@ -22,8 +22,12 @@ data/
   images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
 ```
 
-Os modelos ficam em `../llm_models/` (`d1-2b`, `d1-omni-2b`). Os notebooks os carregam por caminho relativo,
-então rode-os de dentro de `notebooks/`.
+## Como reproduzir
 
-Dependências: `uv pip install "transformers>=5.19" torch torchvision pillow librosa soundfile sounddevice pandas`
-(para gravar pelo microfone: `sudo apt install libportaudio2`).
+1. Instale as dependências (estão no `pyproject.toml`):
+   `uv sync` (para gravar pelo microfone também: `sudo apt install libportaudio2`).
+2. Baixe os modelos para `models/` (cerca de 8 GB no total; a pasta fica fora do git):
+   `uv run download_models.py` (ou `uv run download_models.py d1-2b` para só um deles).
+   - `models/d1-2b` ← `LiquidAI/d1-2B`, usado nos notebooks 01 e 02;
+   - `models/d1-omni-2b` ← `LiquidAI/d1-Omni-2B`, usado nos notebooks 03 a 06.
+3. Abra os notebooks de dentro de `notebooks/`: eles carregam os modelos pelo caminho relativo `../models/...`.
