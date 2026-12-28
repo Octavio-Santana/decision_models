@@ -12,15 +12,20 @@ Tipos de pergunta: `noul` (sim/não), `choice` (uma ou várias opções), `score
 ```
 notebooks/
   01_d1_primeiro_teste.ipynb   d1-2B: quatro perguntas sobre um atendimento numa chamada
-  02_d1_passo_a_passo.ipynb    d1-2B: cada tipo, readouts de score, prompt, calibração, lote, política de aceite (com exercícios)
+  02_d1_passo_a_passo.ipynb    d1-2B: cada tipo, readouts de score, prompt, calibração, lote, política de aceite
   03_d1_omni_audio.ipynb       d1-Omni-2B: áudio: comando de voz e resposta de motorista com contexto
   04_d1_omni_imagem.ipynb      d1-Omni-2B imagem: classificação de cena e boxes de veículos em duas imagens
   05_d1_omni_pergunta_falada.ipynb  d1-Omni-2B áudio + imagem: pergunta gravada em áudio sobre uma imagem
   06_d1_omni_extracao.ipynb    d1-Omni-2B extração: text/number/date, span, found, estado JSON, lote e o limite com mídia
 data/
-  audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05
+  audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05 (já versionadas: dá para rodar sem microfone)
   images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
+download_models.py   baixa os modelos para models/, com o commit de cada um fixado
 ```
+
+Os notebooks são **tutoriais com os resultados salvos**: dá para lê-los (no GitHub ou no Jupyter) sem
+rodar nada nem baixar os modelos. Rodá-los exige uma GPU com ~8 GB livres para o `bfloat16`; na CPU
+funciona em `float32`, mais devagar.
 
 ## Como reproduzir
 
@@ -31,3 +36,17 @@ data/
    - `models/d1-2b` ← `LiquidAI/d1-2B`, usado nos notebooks 01 e 02;
    - `models/d1-omni-2b` ← `LiquidAI/d1-Omni-2B`, usado nos notebooks 03 a 06.
 3. Abra os notebooks de dentro de `notebooks/`: eles carregam os modelos pelo caminho relativo `../models/...`.
+
+## Microfone (notebooks 03 e 05)
+
+Só as células que chamam `gravar()` usam o microfone e precisam do `libportaudio2`. Sem ele, use
+`carregar("../data/audio/<arquivo>.wav")` com as gravações versionadas, como mostram as células
+marcadas nos próprios notebooks. As células que ainda chamam `gravar()` (a do motorista no 03 e a
+segunda pergunta no 05) precisam dessa troca para rodar sem microfone.
+
+## Segurança: `trust_remote_code`
+
+Os notebooks carregam os modelos com `trust_remote_code=True`, que **executa o Python publicado junto
+com o modelo**. Por isso `download_models.py` fixa o commit de cada repositório (`revision`), e o código
+executado é sempre o mesmo. Para atualizar, leia o diff do novo commit no Hugging Face antes de trocar
+o hash no script.
