@@ -17,6 +17,7 @@ notebooks/
   04_d1_omni_imagem.ipynb      d1-Omni-2B imagem: classificação de cena e boxes de veículos em duas imagens
   05_d1_omni_pergunta_falada.ipynb  d1-Omni-2B áudio + imagem: pergunta gravada em áudio sobre uma imagem
   06_d1_omni_extracao.ipynb    d1-Omni-2B extração: text/number/date, span, found, estado JSON, lote e o limite com mídia
+  utils.py                     funções repetidas nos notebooks 03 a 05: carregar_modelo, mostrar, obter_audio, desenhar, mostrar_imagem
 data/
   audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05 (já versionadas: dá para rodar sem microfone)
   images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
@@ -40,10 +41,9 @@ funciona em `float32`, mais devagar.
 
 ## Microfone (notebooks 03 e 05)
 
-Só as células que chamam `gravar()` usam o microfone e precisam do `libportaudio2`. Sem ele, use
-`carregar("../data/audio/<arquivo>.wav")` com as gravações versionadas, como mostram as células
-marcadas nos próprios notebooks. As células que ainda chamam `gravar()` (a do motorista no 03 e a
-segunda pergunta no 05) precisam dessa troca para rodar sem microfone.
+As células de áudio usam `obter_audio(arquivo, gravar_agora=False)`, de `notebooks/utils.py`. Por padrão
+só reproduz as gravações versionadas em `data/audio/` e não precisa de microfone. Com `gravar_agora=True`
+ela grava pelo microfone e **sobrescreve** o arquivo; só esse caso precisa do `libportaudio2`.
 
 ## Segurança: `trust_remote_code`
 
@@ -51,3 +51,15 @@ Os notebooks carregam os modelos com `trust_remote_code=True`, que **executa o P
 com o modelo**. Por isso `download_models.py` fixa o commit de cada repositório (`revision`), e o código
 executado é sempre o mesmo. Para atualizar, leia o diff do novo commit no Hugging Face antes de trocar
 o hash no script.
+
+## Avisos conhecidos (inofensivos)
+
+Vêm do código remoto dos modelos, que ainda usa o nome antigo `past_key_values` (hoje `cache` no
+`transformers`). Não afetam os resultados e só somem quando a LiquidAI atualizar o modelo.
+
+- `[ERROR] past_key_values is part of ... but not documented`: impresso na carga do modelo, direto na
+  saída padrão; `set_verbosity_error` não o esconde.
+- `FutureWarning: past_key_values is deprecated` e `[transformers] past_key_values/cache_params are deprecated`:
+  escondidos por `carregar_modelo` (`notebooks/utils.py`), usado nos notebooks 03 a 05.
+- `TqdmWarning: IProgress not found`: resolvido pelo `ipywidgets` (já nas dependências); reinicie o kernel
+  depois de `uv sync`.
