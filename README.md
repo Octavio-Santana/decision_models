@@ -30,7 +30,8 @@ funciona em `float32`, mais devagar.
 ## Como reproduzir
 
 1. Instale as dependências (estão no `pyproject.toml`):
-   `uv sync` (para gravar pelo microfone também: `sudo apt install libportaudio2`).
+   `uv sync` roda os notebooks 01, 02, 04 e 06. Os notebooks de áudio (03 e 05) precisam do extra:
+   `uv sync --extra audio`. Para **gravar** pelo microfone também: `sudo apt install libportaudio2`.
 2. Baixe os modelos para `models/` (cerca de 8 GB no total; a pasta fica fora do git):
    `uv run download_models.py` (ou `uv run download_models.py d1-2b` para só um deles).
    - `models/d1-2b` ← `LiquidAI/d1-2B`, usado nos notebooks 01 e 02;
