@@ -19,14 +19,17 @@ notebooks/
   06_d1_omni_extracao.ipynb    d1-Omni-2B extração: text/number/date, span, found, estado JSON, lote e o limite com mídia
   07_d1_avaliacao.ipynb        d1-2B avaliação: acurácia, confusão, calibração e escolha de limiar em 120 atendimentos rotulados (sintéticos)
   08_d1_urgencia.ipynb         d1-2B urgência: descrever os níveis, readouts e cortes próprios, e perguntar sozinha ou junto (calibração)
+  09_d1_baseline.ipynb         d1-2B contra TF-IDF e embeddings em um holdout novo: acurácia, diferença pareada, calibração e custo (latência, VRAM, R$ por mil)
 src/decision_models/           pacote Python instalado pelo uv sync
   utils.py                     funções de apoio: carregar_modelo (03 a 05, 07, 08); mostrar, obter_audio, desenhar e mostrar_imagem (03 a 05)
   perguntas.py                 as três perguntas de atendimento do notebook 02 (reembolso, equipe, urgência), usadas no 07 e no 08
   revisoes.py / revisoes.json  commit e hashes do código dos modelos; conferidos antes de carregar
+  medicao.py                   latência e pico de VRAM (notebook 09)
   download.py                  comando dm-baixar: baixa os modelos para models/, no commit fixado
 data/
   audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05 (já versionadas: dá para rodar sem microfone)
-  avaliacao/  atendimentos.csv: 120 mensagens sintéticas rotuladas (equipe, reembolso, urgência) com partições dev/teste, usadas no notebook 07
+  avaliacao/  atendimentos.csv: 120 mensagens sintéticas rotuladas (equipe, reembolso, urgência) com partições dev/teste (notebooks 07 e 08; treino dos baselines no 09)
+              atendimentos_holdout.csv: 120 mensagens novas, escritas por Fable e Opus, com as colunas autor e fronteira (notebook 09)
   images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
 LICENSE              MIT (código e dados sintéticos; os modelos têm a licença própria da LiquidAI)
 ```
@@ -52,14 +55,16 @@ troque `data/avaliacao/atendimentos.csv` por atendimentos seus, no mesmo formato
 | Intermediário | [06](notebooks/06_d1_omni_extracao.ipynb) | Extrair campos com `text`, `number` e `date` | Extração aponta um trecho, não gera texto; `found` baixo significa "não está lá". Só lê texto, não mídia |
 | Avançado | [07](notebooks/07_d1_avaliacao.ipynb) | Avaliar com dados rotulados: acurácia, confusão, calibração (ECE) e limiar escolhido em `dev`, reportado em `teste` | `equipe` 96,7%, `reembolso` 95,0%, `urgencia` 61,7% (120 mensagens sintéticas) |
 | Avançado | [08](notebooks/08_d1_urgencia.ipynb) | Melhorar a pergunta de urgência: descrever os níveis, readouts, cortes próprios, perguntar sozinha ou junto | Descrever os níveis: 58,3% → 76,7%. ECE 0,033 sozinha contra 0,170 junto das outras perguntas |
+| Avançado | [09](notebooks/09_d1_baseline.ipynb) | Comparar o d1 com TF-IDF e embeddings num holdout novo: diferença pareada com IC, calibração e custo operacional (latência, VRAM, R$ por mil) | `equipe` e `reembolso`: empate técnico com embeddings + LR; `urgencia`: d1 79,2% contra 61% a 64% dos baselines; na GPU o d1 é ~8× mais lento e ~40× mais caro que os embeddings |
 
 Três ideias atravessam o tutorial:
 - **Confiança normalizada não é probabilidade.** Calibre sobre a probabilidade real.
 - **Os limiares são seus.** `found`, `P(sim)` e a política de aceite devem ser calibrados com dados da sua aplicação.
-- **O arranjo da chamada importa.** Descrição das opções e perguntas feitas juntas mudam acurácia e calibração (08).
+- **O arranjo da chamada pode importar.** Descrever as opções muda a acurácia da urgência (08). Perguntar junto piorou a calibração no 08 (variante `base`), mas o efeito não se repetiu no 09 com a variante `ambos`: meça no seu caso.
 
-Os resultados dos notebooks 07 e 08 são de dados sintéticos e o `teste` foi reaproveitado do 07 para o 08;
-são uma demonstração do método, não uma garantia para dados reais. Não há baseline clássico nem medição de latência.
+Os resultados dos notebooks 07 a 09 são de dados sintéticos; o `teste` foi reaproveitado do 07 para o 08, e o 09 usa um
+holdout novo (escrito por outros modelos, mais limpo que atendimentos reais). São uma demonstração do método, não uma garantia
+para dados reais.
 
 Modelos: [LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B) e
 [LiquidAI/d1-Omni-2B](https://huggingface.co/LiquidAI/d1-Omni-2B) (cada um com a licença do seu card).
@@ -71,9 +76,11 @@ não os modelos.
 1. Instale as dependências (estão no `pyproject.toml`):
    `uv sync` roda os notebooks 01, 02, 04, 06, 07 e 08. Os notebooks de áudio (03 e 05) precisam do extra:
    `uv sync --extra audio`. Para **gravar** pelo microfone também: `sudo apt install libportaudio2`.
+   O notebook 09 precisa de `uv sync --extra baseline` (scikit-learn e sentence-transformers). Os extras se combinam:
+   `uv sync --extra audio --extra baseline`.
 2. Baixe os modelos para `models/` (cerca de 8 GB no total; a pasta fica fora do git):
    `uv run dm-baixar` (ou `uv run dm-baixar d1-2b` para só um deles).
-   - `models/d1-2b` ← `LiquidAI/d1-2B`, usado nos notebooks 01, 02, 07 e 08;
+   - `models/d1-2b` ← `LiquidAI/d1-2B`, usado nos notebooks 01, 02, 07, 08 e 09;
    - `models/d1-omni-2b` ← `LiquidAI/d1-Omni-2B`, usado nos notebooks 03 a 06.
 3. Abra os notebooks de dentro de `notebooks/`: eles carregam os modelos pelo caminho relativo `../models/...`.
 
