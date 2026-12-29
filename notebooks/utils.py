@@ -1,4 +1,4 @@
-"""Funções de apoio repetidas nos notebooks 03, 04 e 05.
+"""Funções de apoio dos notebooks: `carregar_modelo` (03 a 05, 07 e 08) e as demais (03 a 05).
 
 Fica ao lado dos notebooks: o Jupyter roda com a pasta `notebooks/` no path, então
 `from utils import ...` funciona sem instalar nada. Os imports pesados (torch, transformers,

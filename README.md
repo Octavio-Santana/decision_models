@@ -19,26 +19,33 @@ notebooks/
   06_d1_omni_extracao.ipynb    d1-Omni-2B extração: text/number/date, span, found, estado JSON, lote e o limite com mídia
   07_d1_avaliacao.ipynb        d1-2B avaliação: acurácia, confusão, calibração e escolha de limiar em 120 atendimentos rotulados (sintéticos)
   08_d1_urgencia.ipynb         d1-2B urgência: descrever os níveis, readouts e cortes próprios, e perguntar sozinha ou junto (calibração)
-  utils.py                     funções repetidas nos notebooks 03 a 05: carregar_modelo, mostrar, obter_audio, desenhar, mostrar_imagem
+  perguntas.py                 as três perguntas de atendimento do notebook 02 (reembolso, equipe, urgência), usadas no 07 e no 08
+  utils.py                     funções de apoio: carregar_modelo (03 a 05, 07, 08); mostrar, obter_audio, desenhar e mostrar_imagem (03 a 05)
 data/
   audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05 (já versionadas: dá para rodar sem microfone)
   avaliacao/  atendimentos.csv: 120 mensagens sintéticas rotuladas (equipe, reembolso, urgência) com partições dev/teste, usadas no notebook 07
   images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
+LICENSE              MIT (código e dados sintéticos; os modelos têm a licença própria da LiquidAI)
 download_models.py   baixa os modelos para models/, com o commit de cada um fixado
 ```
 
 Os notebooks são **tutoriais com os resultados salvos**: dá para lê-los (no GitHub ou no Jupyter) sem
-rodar nada nem baixar os modelos. Rodá-los exige uma GPU com ~8 GB livres para o `bfloat16`; na CPU
-funciona em `float32`, mais devagar.
+rodar nada nem baixar os modelos. Para rodá-los, use GPU (`bfloat16`) ou CPU (`float32`, mais lenta);
+`carregar_modelo` escolhe sozinho. O d1-2B foi rodado numa GPU de 6 GB; para o d1-Omni-2B não medimos a
+memória. Os dois modelos juntos ocupam cerca de 8 GB em disco.
+
+Os notebooks 07 e 08 mostram o **método** de avaliação com dados sintéticos. Para usar na sua aplicação,
+troque `data/avaliacao/atendimentos.csv` por atendimentos seus, no mesmo formato (colunas `mensagem`,
+`equipe`, `reembolso`, `urgencia`, `particao`).
 
 ## Como reproduzir
 
 1. Instale as dependências (estão no `pyproject.toml`):
-   `uv sync` roda os notebooks 01, 02, 04 e 06. Os notebooks de áudio (03 e 05) precisam do extra:
+   `uv sync` roda os notebooks 01, 02, 04, 06, 07 e 08. Os notebooks de áudio (03 e 05) precisam do extra:
    `uv sync --extra audio`. Para **gravar** pelo microfone também: `sudo apt install libportaudio2`.
 2. Baixe os modelos para `models/` (cerca de 8 GB no total; a pasta fica fora do git):
    `uv run download_models.py` (ou `uv run download_models.py d1-2b` para só um deles).
-   - `models/d1-2b` ← `LiquidAI/d1-2B`, usado nos notebooks 01 e 02;
+   - `models/d1-2b` ← `LiquidAI/d1-2B`, usado nos notebooks 01, 02, 07 e 08;
    - `models/d1-omni-2b` ← `LiquidAI/d1-Omni-2B`, usado nos notebooks 03 a 06.
 3. Abra os notebooks de dentro de `notebooks/`: eles carregam os modelos pelo caminho relativo `../models/...`.
 
@@ -63,6 +70,6 @@ Vêm do código remoto dos modelos, que ainda usa o nome antigo `past_key_values
 - `[ERROR] past_key_values is part of ... but not documented`: impresso na carga do modelo, direto na
   saída padrão; `set_verbosity_error` não o esconde.
 - `FutureWarning: past_key_values is deprecated` e `[transformers] past_key_values/cache_params are deprecated`:
-  escondidos por `carregar_modelo` (`notebooks/utils.py`), usado nos notebooks 03 a 05.
+  escondidos por `carregar_modelo` (`notebooks/utils.py`), usado nos notebooks 03 a 05, 07 e 08.
 - `TqdmWarning: IProgress not found`: resolvido pelo `ipywidgets` (já nas dependências); reinicie o kernel
   depois de `uv sync`.
