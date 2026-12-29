@@ -38,6 +38,32 @@ Os notebooks 07 e 08 mostram o **método** de avaliação com dados sintéticos.
 troque `data/avaliacao/atendimentos.csv` por atendimentos seus, no mesmo formato (colunas `mensagem`,
 `equipe`, `reembolso`, `urgencia`, `particao`).
 
+## O que você aprende (do básico ao avançado)
+
+| Nível | Notebook | O que você aprende | Resultado-chave |
+|---|---|---|---|
+| Básico | [01](notebooks/01_d1_primeiro_teste.ipynb) | Carregar o d1-2B e fazer quatro perguntas de uma vez sobre um atendimento | Uma única passada responde tudo, sem gerar token (`output_tokens: 0`) |
+| Básico | [02](notebooks/02_d1_passo_a_passo.ipynb) | Cada tipo de pergunta, como os números são calculados, prompt, calibração, lote e política de aceite | Cada pergunta devolve uma probabilidade; com ela você decide o que aceitar e o que mandar para revisão |
+| Intermediário | [03](notebooks/03_d1_omni_audio.ipynb) | Áudio como entrada (comando de voz, resposta de motorista com contexto) | Probabilidades independentes (`tudo_bem` e `pede_ajuda` podem ser altas juntas); respostas ambíguas vão para revisão |
+| Intermediário | [04](notebooks/04_d1_omni_imagem.ipynb) | Imagem: classificar a cena e localizar veículos com `boxes` | `found` decide quantos objetos contar |
+| Intermediário | [05](notebooks/05_d1_omni_pergunta_falada.ipynb) | Pergunta falada sobre uma imagem (áudio + imagem) | Mesma imagem, perguntas diferentes: P(sim) ~0,91 contra ~0,04; a resposta depende do que foi falado |
+| Intermediário | [06](notebooks/06_d1_omni_extracao.ipynb) | Extrair campos com `text`, `number` e `date` | Extração aponta um trecho, não gera texto; `found` baixo significa "não está lá". Só lê texto, não mídia |
+| Avançado | [07](notebooks/07_d1_avaliacao.ipynb) | Avaliar com dados rotulados: acurácia, confusão, calibração (ECE) e limiar escolhido em `dev`, reportado em `teste` | `equipe` 96,7%, `reembolso` 95,0%, `urgencia` 61,7% (120 mensagens sintéticas) |
+| Avançado | [08](notebooks/08_d1_urgencia.ipynb) | Melhorar a pergunta de urgência: descrever os níveis, readouts, cortes próprios, perguntar sozinha ou junto | Descrever os níveis: 58,3% → 76,7%. ECE 0,033 sozinha contra 0,170 junto das outras perguntas |
+
+Três ideias atravessam o tutorial:
+- **Confiança normalizada não é probabilidade.** Calibre sobre a probabilidade real.
+- **Os limiares são seus.** `found`, `P(sim)` e a política de aceite devem ser calibrados com dados da sua aplicação.
+- **O arranjo da chamada importa.** Descrição das opções e perguntas feitas juntas mudam acurácia e calibração (08).
+
+Os resultados dos notebooks 07 e 08 são de dados sintéticos e o `teste` foi reaproveitado do 07 para o 08;
+são uma demonstração do método, não uma garantia para dados reais. Não há baseline clássico nem medição de latência.
+
+Modelos: [LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B) e
+[LiquidAI/d1-Omni-2B](https://huggingface.co/LiquidAI/d1-Omni-2B) (cada um com a licença do seu card).
+Os áudios de `data/audio/` são gravações do autor; a LICENSE MIT cobre o código e os dados sintéticos,
+não os modelos.
+
 ## Como reproduzir
 
 1. Instale as dependências (estão no `pyproject.toml`):
