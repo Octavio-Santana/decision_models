@@ -1,0 +1,121 @@
+id,mensagem,equipe,reembolso,urgencia,particao
+1,Fui cobrado duas vezes no cartão pela mesma compra. Podem estornar uma das cobranças?,financeiro,1,1,dev
+2,Minha encomenda deveria ter chegado segunda e até agora nada.,logistica,0,1,dev
+3,"Não consigo entrar no app, aparece erro de senha mesmo depois de redefinir.",suporte_tecnico,0,1,dev
+4,"Preciso da segunda via da nota fiscal do pedido do mês passado, é para a contabilidade.",financeiro,0,0,teste
+5,Qual o código de rastreio do pedido 7733?,logistica,0,0,teste
+6,O site fica carregando infinitamente na página de pagamento.,suporte_tecnico,0,1,teste
+7,O boleto que vocês enviaram veio com valor diferente do combinado.,financeiro,0,1,dev
+8,O entregador deixou a caixa aberta na portaria e faltam dois itens.,logistica,0,1,dev
+9,Como altero meu e-mail de cadastro?,suporte_tecnico,0,0,dev
+10,"Cancelei a assinatura há duas semanas e continuam cobrando. Quero meu dinheiro de volta agora, senão abro reclamação no Procon.",financeiro,1,2,teste
+11,Preciso trocar o endereço de entrega antes que o pedido saia hoje.,logistica,0,2,teste
+12,O aplicativo fecha sozinho toda vez que abro o carrinho.,suporte_tecnico,0,1,teste
+13,Vocês emitem nota fiscal em nome de pessoa jurídica?,financeiro,0,0,dev
+14,"O pedido chegou com a embalagem amassada, mas o produto está bom.",logistica,0,0,dev
+15,Esqueci minha senha.,suporte_tecnico,0,0,dev
+16,O pagamento via Pix foi debitado da minha conta mas o pedido consta como não pago.,financeiro,0,1,teste
+17,Recebi um produto diferente do que pedi. Quero devolver e ser reembolsado.,logistica,1,1,teste
+18,"Meu sistema está fora do ar e minha loja não consegue vender, é Black Friday e estou perdendo dinheiro a cada minuto.",suporte_tecnico,0,2,teste
+19,Quero saber até quando posso pedir reembolso de uma compra feita pelo site.,financeiro,0,0,dev
+20,O rastreio está parado há cinco dias na mesma cidade.,logistica,0,1,dev
+21,Não recebo o código de verificação por SMS.,suporte_tecnico,0,1,dev
+22,Comprei o produto errado e quero devolver. Como faço para receber o valor de volta?,financeiro,1,0,teste
+23,Vocês entregam aos sábados na minha região?,logistica,0,0,teste
+24,Tem como mudar o tema do app para modo escuro?,suporte_tecnico,0,0,teste
+25,A fatura do cartão veio com uma parcela a mais do que o combinado.,financeiro,0,1,dev
+26,"A entrega foi marcada como realizada mas não recebi nada, e o presente era para o aniversário da minha filha amanhã.",logistica,0,2,dev
+27,A tela do app trava depois da última atualização.,suporte_tecnico,0,1,dev
+28,"Meu cartão foi cobrado mas o pagamento deu erro na tela. Preciso confirmar se a compra foi efetivada ainda hoje, o prazo da promoção acaba hoje.",financeiro,0,2,teste
+29,"O motoboy tentou entregar quando eu não estava, como reagendo?",logistica,0,0,teste
+30,O botão de comprar não responde no navegador.,suporte_tecnico,0,1,teste
+31,Gostaria de parcelar o saldo restante em mais vezes. É possível?,financeiro,0,0,dev
+32,Faltou uma peça no kit que chegou. Podem enviar a peça?,logistica,0,1,dev
+33,"Minha conta foi invadida, alguém mudou minha senha e fez pedidos. Preciso bloquear isso agora.",suporte_tecnico,0,2,dev
+34,"Estornem o valor da compra cancelada, já faz 30 dias e nada caiu na minha conta.",financeiro,1,1,teste
+35,Quero devolver o produto que chegou quebrado e receber o dinheiro de volta.,logistica,1,1,teste
+36,"Não consigo anexar fotos no chamado, dá erro.",suporte_tecnico,0,0,teste
+37,O desconto do cupom não foi aplicado na cobrança final.,financeiro,0,0,dev
+38,Minha encomenda foi enviada para o endereço antigo.,logistica,0,1,dev
+39,As notificações do app não estão chegando.,suporte_tecnico,0,0,dev
+40,"Recebi cobrança de uma compra que não fiz. Acho que clonaram meu cartão, preciso bloquear isso urgente e ser reembolsado.",financeiro,1,2,teste
+41,Quanto tempo leva para entregar em Manaus?,logistica,0,0,teste
+42,"O app não carrega meus pedidos antigos, aparece tela em branco.",suporte_tecnico,0,0,teste
+43,Pode me enviar o comprovante de pagamento do pedido 4521 por e-mail?,financeiro,0,0,dev
+44,"A transportadora disse que o pacote foi extraviado. Preciso que reenviem ou devolvam meu dinheiro, o material é para uma obra que começa segunda.",logistica,1,2,dev
+45,Aparece 'erro 500' quando tento emitir o relatório mensal que preciso entregar hoje ao meu diretor.,suporte_tecnico,0,2,dev
+46,"Paguei o boleto ontem e o sistema ainda mostra em aberto, vou ter o nome negativado amanhã.",financeiro,0,2,teste
+47,"O produto chegou no prazo, só queria elogiar o entregador.",logistica,0,0,teste
+48,"O site não abre no celular, só no computador.",suporte_tecnico,0,1,teste
+49,Quero trocar a forma de pagamento do meu pedido de cartão para boleto.,financeiro,0,0,dev
+50,Posso retirar o pedido na loja em vez de receber em casa?,logistica,0,0,dev
+51,Quero excluir minha conta e meus dados.,suporte_tecnico,0,0,dev
+52,"A nota fiscal veio com o CNPJ errado, preciso da correção para fechar o balanço da empresa na sexta.",financeiro,0,2,teste
+53,Chegaram só duas das três caixas do meu pedido.,logistica,0,1,teste
+54,O app me desconecta a cada cinco minutos.,suporte_tecnico,0,1,teste
+55,Houve um reajuste na mensalidade sem aviso. Gostaria de entender o motivo.,financeiro,0,1,dev
+56,A carga com as peças do cliente não chegou e a linha de produção para amanhã sem elas.,logistica,0,2,dev
+57,A integração com a API está retornando timeout desde ontem à noite e nossos pedidos não estão sincronizando.,suporte_tecnico,0,2,dev
+58,O estorno prometido na semana passada ainda não apareceu na fatura.,financeiro,1,1,teste
+59,Gostaria de agendar a entrega para um horário comercial.,logistica,0,0,teste
+60,Como faço para exportar meus dados para planilha?,suporte_tecnico,0,0,teste
+61,Qual o prazo para o reembolso cair na conta depois da devolução?,financeiro,0,0,dev
+62,O pacote ficou na agência dos Correios e vence o prazo de retirada hoje.,logistica,0,2,dev
+63,O leitor de código de barras do app não funciona.,suporte_tecnico,0,1,dev
+64,Fui cobrado pelo frete mesmo com a promoção de frete grátis. Quero esse valor de volta.,financeiro,1,1,teste
+65,Pedi há duas semanas e o status continua 'em separação'.,logistica,0,1,teste
+66,"O aplicativo da assinatura não funciona no meu celular há semanas, já tentei de tudo. Quero cancelar e ter o reembolso.",suporte_tecnico,1,1,teste
+67,Quero cancelar o plano anual e receber a parte proporcional que não usei.,financeiro,1,1,dev
+68,"O entregador foi grosseiro comigo, queria registrar uma reclamação.",logistica,0,1,dev
+69,A foto de perfil não atualiza.,suporte_tecnico,0,0,dev
+70,Preciso do informe de rendimentos do ano para declarar o imposto de renda.,financeiro,0,0,teste
+71,Meu pedido foi entregue para um vizinho que se mudou.,logistica,0,1,teste
+72,O app mostra preço diferente do site.,suporte_tecnico,0,0,teste
+73,"O valor debitado no meu cartão é o dobro do anunciado. Isso é absurdo, exijo o estorno da diferença hoje.",financeiro,1,2,dev
+74,"Cancelem o envio e devolvam meu dinheiro, a entrega está atrasada há um mês e não preciso mais.",logistica,1,1,dev
+75,Não consigo fazer login há três dias e preciso acessar minhas notas fiscais hoje para o fechamento da empresa.,suporte_tecnico,0,2,dev
+76,"Minha cobrança recorrente vence dia 10, posso mudar para dia 20?",financeiro,0,0,teste
+77,Preciso do prazo de entrega antes de fechar a compra.,logistica,0,0,teste
+78,O chat de atendimento não abre no navegador.,suporte_tecnico,0,0,teste
+79,Vi um lançamento duplicado no extrato referente ao seu site. Podem verificar?,financeiro,0,1,dev
+80,A entrega expressa que paguei não chegou no dia combinado. Quero o frete de volta.,logistica,1,1,dev
+81,Recebi um e-mail de redefinição de senha que eu não pedi.,suporte_tecnico,0,1,dev
+82,Gostaria de saber quanto tenho de crédito em conta na loja.,financeiro,0,0,teste
+83,"O rastreio diz entregue, mas moro em apartamento e a portaria não recebeu nada.",logistica,0,1,teste
+84,A versão nova do app ficou muito lenta no meu celular.,suporte_tecnico,0,0,teste
+85,O cartão presente que comprei não está aceitando no checkout e o valor já foi descontado.,financeiro,0,1,dev
+86,Vocês enviam para o exterior?,logistica,0,0,dev
+87,O QR code do pagamento não aparece na tela.,suporte_tecnico,0,1,dev
+88,"Desisti da compra, ainda não foi enviada, quero o valor integral de volta.",financeiro,1,1,teste
+89,O caminhão da entrega bloqueou minha garagem e preciso sair agora para o hospital.,logistica,0,2,teste
+90,Preciso de ajuda para configurar o app pela primeira vez.,suporte_tecnico,0,0,teste
+91,Preciso de uma nota fiscal detalhada por item para prestação de contas.,financeiro,0,0,dev
+92,"Quero alterar a data de entrega para a semana que vem, estarei viajando.",logistica,0,0,dev
+93,"O painel administrativo caiu e os vendedores estão sem acesso, a equipe inteira parada.",suporte_tecnico,0,2,dev
+94,"Estou sendo cobrado por um serviço que cancelei, e a cobrança vence amanhã. Quero o cancelamento da cobrança e o reembolso do que já paguei.",financeiro,1,2,teste
+95,"Recebi a encomenda de outra pessoa por engano, como devolvo?",logistica,0,0,teste
+96,Os filtros de busca do site não funcionam.,suporte_tecnico,0,0,teste
+97,"Boa tarde, queria conferir se o pagamento de ontem foi compensado.",financeiro,0,0,dev
+98,"O pacote não chegou, já se passou o prazo e quero saber onde ele está.",logistica,0,1,dev
+99,"O app não aceita meu CPF no cadastro, diz que já existe uma conta.",suporte_tecnico,0,1,dev
+100,Aplicaram juros no meu boleto mesmo pagando em dia.,financeiro,0,1,teste
+101,Podem confirmar se o pedido já saiu para entrega?,logistica,0,0,teste
+102,Gostaria de sugerir uma melhoria na tela de busca.,suporte_tecnico,0,0,teste
+103,"Quero reembolso do ingresso, o evento foi cancelado.",financeiro,1,1,dev
+104,A mercadoria refrigerada chegou descongelada. Quero o reembolso do pedido inteiro.,logistica,1,2,dev
+105,A página de rastreio do site dá erro quando clico no pedido.,suporte_tecnico,0,0,dev
+106,Gostaria de atualizar o cartão de crédito cadastrado para as cobranças.,financeiro,0,0,teste
+107,"Mudei de cidade e o pedido ainda não saiu, posso redirecionar a entrega?",logistica,0,1,teste
+108,Ocorreu um erro ao salvar meu endereço no app.,suporte_tecnico,0,0,teste
+109,"Me cobraram taxa de cancelamento que não estava no contrato, quero ela devolvida.",financeiro,1,1,dev
+110,O código de rastreio que vocês enviaram não funciona no site dos Correios.,logistica,0,0,dev
+111,Estou há horas tentando acessar o sistema para o treinamento que começa em dez minutos.,suporte_tecnico,0,2,dev
+112,Sem a nota fiscal eu não consigo dar baixa no estoque da minha empresa e a auditoria é amanhã de manhã.,financeiro,0,2,teste
+113,"Entregaram na minha casa, mas no número errado da rua.",logistica,0,1,teste
+114,O app não reconhece minha digital depois da atualização.,suporte_tecnico,0,0,teste
+115,"O pagamento do meu último pedido ficou pendente há dias, mas sem nenhum prejuízo por enquanto.",financeiro,0,0,dev
+116,Preciso de um comprovante de entrega para abrir uma disputa com o fornecedor até hoje.,logistica,0,2,dev
+117,O e-mail de confirmação do pedido não chega.,suporte_tecnico,0,0,dev
+118,Podem me explicar o que é esse lançamento 'tarifa de serviço' na minha fatura?,financeiro,0,0,teste
+119,"Meu pedido chegou antes do previsto, obrigado!",logistica,0,0,teste
+120,O aplicativo está pedindo permissão de câmera mesmo sem eu usar.,suporte_tecnico,0,0,teste

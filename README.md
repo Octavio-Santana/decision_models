@@ -17,9 +17,11 @@ notebooks/
   04_d1_omni_imagem.ipynb      d1-Omni-2B imagem: classificação de cena e boxes de veículos em duas imagens
   05_d1_omni_pergunta_falada.ipynb  d1-Omni-2B áudio + imagem: pergunta gravada em áudio sobre uma imagem
   06_d1_omni_extracao.ipynb    d1-Omni-2B extração: text/number/date, span, found, estado JSON, lote e o limite com mídia
+  07_d1_avaliacao.ipynb        d1-2B avaliação: acurácia, confusão, calibração e escolha de limiar em 120 atendimentos rotulados (sintéticos)
   utils.py                     funções repetidas nos notebooks 03 a 05: carregar_modelo, mostrar, obter_audio, desenhar, mostrar_imagem
 data/
   audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05 (já versionadas: dá para rodar sem microfone)
+  avaliacao/  atendimentos.csv: 120 mensagens sintéticas rotuladas (equipe, reembolso, urgência) com partições dev/teste, usadas no notebook 07
   images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
 download_models.py   baixa os modelos para models/, com o commit de cada um fixado
 ```
