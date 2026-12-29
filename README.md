@@ -19,14 +19,16 @@ notebooks/
   06_d1_omni_extracao.ipynb    d1-Omni-2B extração: text/number/date, span, found, estado JSON, lote e o limite com mídia
   07_d1_avaliacao.ipynb        d1-2B avaliação: acurácia, confusão, calibração e escolha de limiar em 120 atendimentos rotulados (sintéticos)
   08_d1_urgencia.ipynb         d1-2B urgência: descrever os níveis, readouts e cortes próprios, e perguntar sozinha ou junto (calibração)
-  perguntas.py                 as três perguntas de atendimento do notebook 02 (reembolso, equipe, urgência), usadas no 07 e no 08
+src/decision_models/           pacote Python instalado pelo uv sync
   utils.py                     funções de apoio: carregar_modelo (03 a 05, 07, 08); mostrar, obter_audio, desenhar e mostrar_imagem (03 a 05)
+  perguntas.py                 as três perguntas de atendimento do notebook 02 (reembolso, equipe, urgência), usadas no 07 e no 08
+  revisoes.py / revisoes.json  commit e hashes do código dos modelos; conferidos antes de carregar
+  download.py                  comando dm-baixar: baixa os modelos para models/, no commit fixado
 data/
   audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05 (já versionadas: dá para rodar sem microfone)
   avaliacao/  atendimentos.csv: 120 mensagens sintéticas rotuladas (equipe, reembolso, urgência) com partições dev/teste, usadas no notebook 07
   images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
 LICENSE              MIT (código e dados sintéticos; os modelos têm a licença própria da LiquidAI)
-download_models.py   baixa os modelos para models/, com o commit de cada um fixado
 ```
 
 Os notebooks são **tutoriais com os resultados salvos**: dá para lê-los (no GitHub ou no Jupyter) sem
@@ -70,23 +72,28 @@ não os modelos.
    `uv sync` roda os notebooks 01, 02, 04, 06, 07 e 08. Os notebooks de áudio (03 e 05) precisam do extra:
    `uv sync --extra audio`. Para **gravar** pelo microfone também: `sudo apt install libportaudio2`.
 2. Baixe os modelos para `models/` (cerca de 8 GB no total; a pasta fica fora do git):
-   `uv run download_models.py` (ou `uv run download_models.py d1-2b` para só um deles).
+   `uv run dm-baixar` (ou `uv run dm-baixar d1-2b` para só um deles).
    - `models/d1-2b` ← `LiquidAI/d1-2B`, usado nos notebooks 01, 02, 07 e 08;
    - `models/d1-omni-2b` ← `LiquidAI/d1-Omni-2B`, usado nos notebooks 03 a 06.
 3. Abra os notebooks de dentro de `notebooks/`: eles carregam os modelos pelo caminho relativo `../models/...`.
 
 ## Microfone (notebooks 03 e 05)
 
-As células de áudio usam `obter_audio(arquivo, gravar_agora=False)`, de `notebooks/utils.py`. Por padrão
+As células de áudio usam `obter_audio(arquivo, gravar_agora=False)`, de `src/decision_models/utils.py`. Por padrão
 só reproduz as gravações versionadas em `data/audio/` e não precisa de microfone. Com `gravar_agora=True`
 ela grava pelo microfone e **sobrescreve** o arquivo; só esse caso precisa do `libportaudio2`.
 
 ## Segurança: `trust_remote_code`
 
 Os notebooks carregam os modelos com `trust_remote_code=True`, que **executa o Python publicado junto
-com o modelo**. Por isso `download_models.py` fixa o commit de cada repositório (`revision`), e o código
-executado é sempre o mesmo. Para atualizar, leia o diff do novo commit no Hugging Face antes de trocar
-o hash no script.
+com o modelo**. Por isso `dm-baixar` fixa o commit de cada repositório (`revisoes.json`), e o código
+executado é sempre o mesmo. `revisoes.json` guarda também o `sha256` de cada `.py` e do `config.json`
+(o `auto_map` dele pode apontar para código de outro repositório), e `carregar_modelo` confere esses hashes
+antes de carregar: se `models/` tiver uma versão antiga ou um arquivo alterado, ele para com um erro e
+manda baixar de novo (`uv run dm-baixar <nome>`). Os pesos não são conferidos, pois não executam código.
+
+Para atualizar um modelo: leia o diff do novo commit no Hugging Face, troque o `commit` no `revisoes.json`
+e rode `uv run dm-baixar <nome> --registrar`, que baixa e regrava os hashes. Revise o diff antes de commitar.
 
 ## Avisos conhecidos (inofensivos)
 
@@ -96,6 +103,6 @@ Vêm do código remoto dos modelos, que ainda usa o nome antigo `past_key_values
 - `[ERROR] past_key_values is part of ... but not documented`: impresso na carga do modelo, direto na
   saída padrão; `set_verbosity_error` não o esconde.
 - `FutureWarning: past_key_values is deprecated` e `[transformers] past_key_values/cache_params are deprecated`:
-  escondidos por `carregar_modelo` (`notebooks/utils.py`), usado nos notebooks 03 a 05, 07 e 08.
+  escondidos por `carregar_modelo` (`src/decision_models/utils.py`), usado nos notebooks 03 a 05, 07 e 08.
 - `TqdmWarning: IProgress not found`: resolvido pelo `ipywidgets` (já nas dependências); reinicie o kernel
   depois de `uv sync`.

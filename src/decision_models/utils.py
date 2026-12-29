@@ -1,25 +1,29 @@
 """Funções de apoio dos notebooks: `carregar_modelo` (03 a 05, 07 e 08) e as demais (03 a 05).
 
-Fica ao lado dos notebooks: o Jupyter roda com a pasta `notebooks/` no path, então
-`from utils import ...` funciona sem instalar nada. Os imports pesados (torch, transformers,
-librosa, sounddevice) ficam dentro das funções, para o módulo importar mesmo sem o extra `audio`.
+Faz parte do pacote `decision_models` (instalado pelo `uv sync`): `from decision_models.utils import ...`.
+Os imports pesados (torch, transformers, librosa, sounddevice) ficam dentro das funções, para o módulo
+importar mesmo sem o extra `audio`.
 
-`python utils.py` roda uma checagem rápida de `mostrar` e `desenhar`, sem modelo.
+`python -m decision_models.utils` roda uma checagem rápida de `mostrar` e `desenhar`, sem modelo.
 """
 
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parents[2]  # raiz do projeto (onde ficam models/ e data/)
 SR = 16000  # taxa de amostragem que o card do d1-Omni recomenda (16 kHz mono)
 
 
 def carregar_modelo(nome="d1-omni-2b"):
-    """Carrega `models/<nome>` na melhor device disponível e devolve o modelo em modo `eval`."""
+    """Confere o código de `models/<nome>` contra `revisoes.json`, carrega na melhor device e devolve o modelo em `eval`."""
     import warnings
 
     import torch
     import transformers
     from transformers import AutoModel
+
+    from . import revisoes
+
+    revisoes.verificar(nome)  # trust_remote_code executa o .py da pasta: só segue se bater com revisoes.json
 
     # Avisos de depreciação (`past_key_values` -> `cache`) vindos do código remoto do modelo, que não é nosso;
     # só somem quando a LiquidAI atualizar o modelo. Erros reais continuam aparecendo.
