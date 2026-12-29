@@ -30,7 +30,8 @@ def carregar_modelo(nome="d1-omni-2b"):
     dtype = torch.float32 if device == "cpu" else torch.bfloat16  # bfloat16 na CPU é lento
     model = AutoModel.from_pretrained(RAIZ / "models" / nome, trust_remote_code=True, dtype=dtype).to(device)
     model.eval()
-    print(device, dtype)
+    gpu = f" ({torch.cuda.get_device_name()})" if device == "cuda" else ""
+    print(f"{device}{gpu} · {str(dtype).removeprefix('torch.')} · torch {torch.__version__} · transformers {transformers.__version__}")
     return model
 
 
