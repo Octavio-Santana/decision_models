@@ -1,0 +1,121 @@
+id,mensagem,equipe,reembolso,urgencia,autor,fronteira
+1,"Meu cartão foi recusado três vezes mas o limite tá ok, já tentei outro cartão e nada",financeiro,0,1,opus,0
+2,"Cobraram R$ 2.300 no meu cartão por um pedido que cancelei, e minha fatura vence amanhã. Estornem hoje por favor!",financeiro,1,2,fable,0
+3,"Não consigo anexar a foto do defeito no formulário de troca, dá erro de arquivo inválido. Já tentei JPG e PNG.",suporte_tecnico,0,1,opus,0
+4,A geladeira chegou com a porta riscada e amassada. Quero trocar.,logistica,0,1,opus,0
+5,"Boa tarde, gostaria de saber como emitir a segunda via da nota fiscal da minha compra do mês passado.",financeiro,0,0,fable,0
+6,"Por gentileza, o desconto no boleto vale também para compras parceladas?",financeiro,0,0,opus,0
+7,Fui cobrado duas vezes pelo mesmo pedido e o limite do cartão ficou apertado. Podem resolver?,financeiro,0,1,fable,0
+8,Qual o prazo para o estorno aparecer na fatura depois de aprovado?,financeiro,0,0,fable,0
+9,"Painel do lojista fora do ar, estou perdendo vendas agora!",suporte_tecnico,0,2,fable,0
+10,"Meu pedido era presente de casamento e a cerimônia é sábado, o rastreio não anda desde segunda!",logistica,0,2,fable,0
+11,"Me devolvam o valor da assinatura anual, não pretendo usar mais o serviço.",financeiro,1,0,fable,0
+12,A encomenda já passou do prazo previsto em 4 dias e ninguém me diz nada.,logistica,0,1,fable,0
+13,"Chegou tudo certo, mas quero devolver o liquidificador e ser reembolsado, tenho a embalagem original.",logistica,1,1,fable,1
+14,"Assinei o premium pelo app mas a conta continua gratuita, os recursos não liberaram. Reinstalei e nada, então prefiro cancelar e receber o valor de volta.",suporte_tecnico,1,1,opus,1
+15,"A foto do produto não carrega na página, só aparece um quadrado cinza.",suporte_tecnico,0,0,opus,0
+16,"Boa tarde, como faço pra pegar a segunda via da nota fiscal do meu pedido de março?",financeiro,0,0,opus,0
+17,"Preciso da nota fiscal até amanhã cedo pra prestar contas na empresa, senão não recebo o reembolso de lá",financeiro,0,2,opus,0
+18,"O rastreio está parado em 'objeto postado' desde ontem, é normal?",logistica,0,0,opus,0
+19,"Toda vez que tento finalizar a compra o app fecha sozinho. Tentei 4 vezes, só pelo site funcionou.",suporte_tecnico,0,1,opus,0
+20,O carrinho esvazia sozinho toda vez que eu fecho o app.,suporte_tecnico,0,1,fable,0
+21,"Veio o produto errado, pedi o azul e chegou o preto. Quero devolver e receber o dinheiro de volta.",logistica,1,1,fable,1
+22,"Aparece uma cobrança de assinatura que não reconheço no cartão, o que é isso?",financeiro,0,1,fable,0
+23,"Apareceu uma taxa de serviço de R$ 14,90 que não estava no carrinho. Que cobrança é essa?",financeiro,0,1,opus,0
+24,qual transportadora vcs usam pra regiao sul,logistica,0,0,opus,0
+25,"O app pede atualização toda vez que abro, mesmo já estando na versão mais nova. Depois abre normal.",suporte_tecnico,0,0,opus,0
+26,"O rastreio está parado em 'objeto em trânsito' faz dois dias, é normal?",logistica,0,0,fable,0
+27,Vocês entregam em condomínio com portaria 24h? Quero saber se preciso avisar antes.,logistica,0,0,fable,0
+28,Paguei o boleto ontem e o pedido continua como aguardando pagamento,financeiro,0,1,opus,1
+29,"Se o pedido não chegar até hoje não faz mais sentido, era para a festa de amanhã. Cancelem e devolvam meu dinheiro.",logistica,1,2,fable,1
+30,"Fui cobrado duas vezes pelo mesmo pedido, aparece duplicado na fatura. Quero estorno de uma das cobranças.",financeiro,1,1,opus,0
+31,"Sou lojista, as 30 caixas de mercadoria que deviam chegar ontem não vieram e a loja abre amanhã com prateleira vazia",logistica,0,2,opus,0
+32,A busca retorna erro 500 pra qualquer termo que eu digito,suporte_tecnico,0,1,opus,0
+33,"Meu pedido foi entregue com a caixa amassada, mas o produto parece ok. Só registrando.",logistica,0,0,fable,0
+34,"Não consigo entrar na minha conta, diz senha inválida e o link de recuperação não chega. A promoção acaba em 1h e eu preciso comprar.",suporte_tecnico,0,2,fable,0
+35,Gostaria de saber se é possível emitir a NF no CNPJ da minha empresa em vez do CPF.,financeiro,0,0,opus,0
+36,"modo escuro do app tá com letra cinza no fundo preto, dificil de ler",suporte_tecnico,0,0,fable,0
+37,a pagina de pagamento trava no botão de finalizar quando uso o Firefox,suporte_tecnico,0,1,fable,0
+38,"nao to recebendo as notificacoes de promoçao, onde ativo isso?",suporte_tecnico,0,0,opus,0
+39,Onde consigo ver o código de rastreio do meu pedido?,logistica,0,0,fable,0
+40,"O código de verificação por SMS não chega, tentei 4 vezes.",suporte_tecnico,0,1,fable,0
+41,"o carrinho esvazia sozinho toda vez q eu saio do app, ja perdi a conta de qnts vezes montei de novo",suporte_tecnico,0,1,opus,0
+42,"Não consigo aplicar o cupom no carrinho, dá erro toda vez que clico em aplicar.",suporte_tecnico,0,1,fable,0
+43,Vocês fazem retirada em loja ou só entrega?,logistica,0,0,opus,0
+44,O boleto que gerei venceu ontem e preciso de um novo para pagar essa semana.,financeiro,0,1,fable,0
+45,Como faço pra trocar a senha? Não achei a opção no site.,suporte_tecnico,0,0,fable,0
+46,"o motoboy tentou entregar no endereço antigo, tenho que corrigir pra amanhã",logistica,0,1,fable,0
+47,Cobraram R$ 2.400 no meu cartão por um pedido que eu não fiz. Minha fatura fecha hoje.,financeiro,0,2,opus,0
+48,"o cupom de 10% nao foi aplicado na compra, queria entender pq",financeiro,0,0,opus,0
+49,"O kit veio sem o carregador. Não preciso dele, prefiro o valor desse item de volta na fatura.",logistica,1,0,opus,1
+50,"Faltou um dos três volumes da estante, chegaram só dois e não consigo montar",logistica,0,1,opus,0
+51,O entregador tentou entregar duas vezes em horário comercial e eu trabalho. Tem outra opção?,logistica,0,1,opus,0
+52,É possível usar a mesma conta em dois aparelhos ao mesmo tempo?,suporte_tecnico,0,0,opus,0
+53,Chegou uma cafeteira no lugar da batedeira que eu comprei,logistica,0,1,opus,0
+54,"O site fica meio lento no meu notebook, mas só na página do carrinho.",suporte_tecnico,0,0,fable,0
+55,Baixei a atualização e o ícone do app sumiu da tela inicial. Reinstalei e voltou. Só aviso.,suporte_tecnico,0,0,fable,0
+56,Como faço pra apagar um cartão salvo na minha conta?,suporte_tecnico,0,0,opus,0
+57,O frete veio cobrado mesmo eu tendo frete grátis no plano. Peço a devolução desse valor.,financeiro,1,1,opus,0
+58,"Preciso da nota fiscal ainda hoje, o prazo da prestação de contas na empresa fecha às 18h.",financeiro,0,2,fable,0
+59,"Encomenda extraviada segundo o rastreio. Era presente de aniversário pra hoje à noite, já comprei em outro lugar. Quero o estorno integral.",logistica,1,2,opus,1
+60,O vestido da formatura não chegou e a festa é depois de amanhã!! cadê??,logistica,0,2,opus,0
+61,"Sou vendedor parceiro e o painel não carrega há 3 horas, não consigo despachar nenhum pedido do dia",suporte_tecnico,0,2,opus,0
+62,"O pacote com os documentos do visto era para ontem, minha entrevista é amanhã cedo. Cadê?",logistica,0,2,fable,0
+63,"Recebi o pacote com um item faltando, a caixa veio lacrada. Como proceder?",logistica,0,0,fable,0
+64,"Meu pedido era pra chegar dia 10 e já estamos dia 15, nenhuma atualização",logistica,0,1,opus,0
+65,Oi! Vocês entregam em Fernando de Noronha?,logistica,0,0,opus,0
+66,Estorno prometido para sexta e hoje já é segunda; preciso do dinheiro de volta ainda hoje para cobrir um boleto que vence.,financeiro,1,2,fable,0
+67,"Comprei um fone e me arrependi, ainda nem abri a caixa. Quero o dinheiro de volta, sem pressa.",financeiro,1,0,opus,0
+68,"Fiz um pix e o pedido ainda consta como aguardando pagamento, sem pressa mas queria confirmar.",financeiro,0,0,fable,1
+69,"Quero cancelar a compra do fone e receber meu dinheiro de volta, ainda nem abri a caixa.",financeiro,1,0,fable,0
+70,"A parcela desse mês veio com juros, mas comprei em 10x sem juros. Alguém pode verificar?",financeiro,0,1,opus,0
+71,Minha conta foi bloqueada do nada e preciso emitir a etiqueta de envio ainda hoje senão perco o prazo de postagem.,suporte_tecnico,0,2,fable,1
+72,"O login por digital parou de funcionar depois da atualização, tenho que digitar a senha toda vez.",suporte_tecnico,0,1,fable,0
+73,"Recebi a caixa amassada, mas o produto está inteiro. Só para registrar.",logistica,0,0,opus,0
+74,"Tentei comprar pelo app e deu erro, o valor saiu do cartão mas o pedido não apareceu. Se não processarem, quero o dinheiro de volta.",suporte_tecnico,1,1,fable,1
+75,"Preciso da nota fiscal em nome da empresa, o CNPJ é diferente do cadastro. Dá pra trocar?",financeiro,0,0,fable,0
+76,O medicamento manipulado do meu pai está retido na transportadora há 4 dias e ele já está sem,logistica,0,2,opus,0
+77,"O app fecha sozinho quando abro a aba de favoritos, acontece só às vezes.",suporte_tecnico,0,0,fable,0
+78,vcs aceitam pix parcelado?,financeiro,0,0,opus,0
+79,"A nota fiscal veio com meu sobrenome escrito errado, falta uma letra. Dá pra corrigir?",financeiro,0,0,opus,0
+80,"o cupom de 10% não abateu no total, só queria entender por quê",financeiro,0,0,fable,0
+81,Minha nota fiscal veio com o valor errado e preciso dela para a contabilidade do mês.,financeiro,0,1,fable,0
+82,Sugestão: poderia ter filtro por tamanho na busca do site.,suporte_tecnico,0,0,fable,0
+83,"Minha conta foi invadida, alguém trocou a senha e o e-mail. Não consigo entrar de jeito nenhum",suporte_tecnico,0,2,opus,0
+84,"app abre e fecha na hora, nao consigo usar de jeito nenhum e tenho um pedido pra acompanhar hoje",suporte_tecnico,0,2,fable,1
+85,"Solicito estorno da cobrança em duplicidade referente ao pedido 48213, que está pesando no meu limite.",financeiro,1,1,fable,0
+86,Desisti da assinatura anual que renovou mês passado e não usei nada. Podem devolver o valor proporcional?,financeiro,1,0,opus,0
+87,A transportadora deixou o aviso de tentativa de entrega mas eu estava em casa. Podem reagendar?,logistica,0,0,fable,0
+88,Bom dia! Posso alterar o endereço de entrega? Ainda não foi postado.,logistica,0,0,fable,0
+89,minha lista de desejos sumiu depois que troquei de celular,suporte_tecnico,0,0,opus,0
+90,"O código de verificação por SMS não chega, aí não consigo trocar minha senha",suporte_tecnico,0,1,opus,0
+91,As notificações do aplicativo não chegam no meu celular Android 12.,suporte_tecnico,0,0,fable,0
+92,Se eu não estiver em casa o entregador deixa com o porteiro?,logistica,0,0,opus,0
+93,"Estão debitando 39,90 da minha conta desde que cancelei, já foram cinco vezes. Parem e devolvam tudo agora",financeiro,1,2,opus,0
+94,"Meu cartão foi cobrado 3x e a conta ficou negativa, não consigo pagar o aluguel hoje",financeiro,0,2,fable,0
+95,"Mudei meu e-mail no perfil e agora chegam mensagens nos dois, além do app ficar travando na tela de pedidos.",suporte_tecnico,0,1,opus,1
+96,"O site fica meio desconfigurado no Firefox, os botões ficam um em cima do outro. Nada grave.",suporte_tecnico,0,0,opus,0
+97,Qual o prazo pra cair o estorno no cartão depois que a devolução é aprovada?,financeiro,0,0,opus,0
+98,"Prezados, o filtro de preço na busca não parece funcionar corretamente.",suporte_tecnico,0,0,opus,0
+99,"Encomenda com remédio refrigerado parada no centro de distribuição há 3 dias, preciso hoje",logistica,0,2,fable,0
+100,app trava na tela de pagamento e o cupom vence hj,suporte_tecnico,0,2,opus,0
+101,vcs aceitam parcelar em 12x no cartão ou só até 10?,financeiro,0,0,fable,0
+102,"cobraram frete que eu não deveria pagar, a promoção era frete grátis",financeiro,0,1,fable,0
+103,"Pedi a devolução do tênis que não serviu, mas ninguém mandou o código de postagem ainda.",logistica,0,1,fable,0
+104,"Vi duas linhas parecidas na fatura do cartão com o nome da loja, será que foi cobrado em duplicidade? Só pra entender.",financeiro,0,0,fable,0
+105,"A foto de perfil não atualiza depois que eu troco, fica a antiga.",suporte_tecnico,0,0,fable,0
+106,"Rastreio diz entregue mas não recebi nada, perguntei na portaria e ninguém viu.",logistica,0,1,fable,0
+107,"Aparece uma mensagem de erro 500 ao abrir minha lista de desejos, depois some.",suporte_tecnico,0,0,fable,0
+108,"Site fora do ar aqui desde cedo, e a promoção que eu esperava termina meia-noite",suporte_tecnico,0,2,opus,0
+109,qual o prazo médio de entrega pro interior do Piauí,logistica,0,0,fable,0
+110,"Boa noite. Gostaria de agendar a entrega do sofá para um sábado, é possível?",logistica,0,0,opus,0
+111,"cancelei o pedido semana passada e ate agora nada do meu dinheiro voltar, quero meu estorno",financeiro,1,1,opus,0
+112,O pedido chegou faltando metade dos itens e preciso dos outros para o fim de semana.,logistica,0,1,fable,0
+113,Dá pra mudar o endereço de entrega de um pedido que ainda não foi enviado?,logistica,0,0,opus,0
+114,"Cancelei o pedido há duas semanas e quero o dinheiro de volta, até agora nada na conta.",financeiro,1,1,fable,0
+115,"As imagens dos produtos não carregam no site, só aparece quadrado cinza.",suporte_tecnico,0,1,fable,0
+116,"O app diz entregue mas não recebi nada, já perguntei pros vizinhos",logistica,0,1,opus,0
+117,"esperei a semana toda e o pedido voltou pro remetente por endereço não encontrado, sendo que o endereço tá certo. Não quero mais, devolvam meu dinheiro",logistica,1,1,opus,1
+118,"comprei o ingresso do show q é sabado, o pagamento ta pendente faz 2 dias e se nao confirmar eu perco",financeiro,0,2,opus,0
+119,Tem como ativar modo escuro no app?,suporte_tecnico,0,0,opus,0
+120,Queria saber se dá para retirar a encomenda em algum ponto de coleta perto de mim.,logistica,0,0,fable,0

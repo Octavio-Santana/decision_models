@@ -28,6 +28,11 @@ audio = [
     "sounddevice>=0.5.6",
     "soundfile>=0.14.0",
 ]
+# só o notebook 09 usa: uv sync --extra baseline
+baseline = [
+    "scikit-learn>=1.10.0",
+    "sentence-transformers>=6.3.0",
+]
 
 [build-system]
 requires = ["hatchling"]
