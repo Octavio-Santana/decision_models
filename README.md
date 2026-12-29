@@ -18,6 +18,7 @@ notebooks/
   05_d1_omni_pergunta_falada.ipynb  d1-Omni-2B áudio + imagem: pergunta gravada em áudio sobre uma imagem
   06_d1_omni_extracao.ipynb    d1-Omni-2B extração: text/number/date, span, found, estado JSON, lote e o limite com mídia
   07_d1_avaliacao.ipynb        d1-2B avaliação: acurácia, confusão, calibração e escolha de limiar em 120 atendimentos rotulados (sintéticos)
+  08_d1_urgencia.ipynb         d1-2B urgência: descrever os níveis, readouts e cortes próprios, e perguntar sozinha ou junto (calibração)
   utils.py                     funções repetidas nos notebooks 03 a 05: carregar_modelo, mostrar, obter_audio, desenhar, mostrar_imagem
 data/
   audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05 (já versionadas: dá para rodar sem microfone)
