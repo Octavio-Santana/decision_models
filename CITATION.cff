@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Se este material for útil, cite-o como abaixo."
+title: "decision_models: notebooks tutoriais sobre os decision models da LiquidAI (d1-2B e d1-Omni-2B)"
+type: software
+authors:
+  - family-names: "Santana"
+    given-names: "Octavio"
+repository-code: "https://github.com/Octavio-Santana/decision_models"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-29
+abstract: >-
+  Notebooks em português, do básico ao avançado, sobre os decision models d1-2B e d1-Omni-2B da LiquidAI:
+  tipos de pergunta, texto, áudio e imagem, avaliação com dados rotulados, calibração, comparação com
+  baselines clássicos e custo operacional. Os resultados vêm de dados sintéticos e demonstram o método.
+keywords:
+  - decision models
+  - LiquidAI
+  - classification
+  - calibration
+  - evaluation
+  - portuguese

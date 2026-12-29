@@ -1,6 +1,6 @@
 [project]
 name = "decision-models"
-version = "0.1.0"
+version = "1.0.0"
 description = "Estudos dos decision models da LiquidAI (d1-2B e d1-Omni-2B): notebooks tutoriais sobre texto, áudio e imagem"
 readme = "README.md"
 requires-python = ">=3.13"

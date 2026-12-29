@@ -30,8 +30,11 @@ data/
   audio/    gravações 16 kHz mono geradas pelos notebooks 03 e 05 (já versionadas: dá para rodar sem microfone)
   avaliacao/  atendimentos.csv: 120 mensagens sintéticas rotuladas (equipe, reembolso, urgência) com partições dev/teste (notebooks 07 e 08; treino dos baselines no 09)
               atendimentos_holdout.csv: 120 mensagens novas, escritas por Fable e Opus, com as colunas autor e fronteira (notebook 09)
+              README.md: origem, regras de rotulagem e limites dos dados (leia antes de usar)
   images/   imagens de teste (rodovia, pátio, ficha de viagem fictícia)
 LICENSE              MIT (código e dados sintéticos; os modelos têm a licença própria da LiquidAI)
+CHANGELOG.md         o que está em cada versão e os limites conhecidos
+CITATION.cff         como citar este material
 ```
 
 Os notebooks são **tutoriais com os resultados salvos**: dá para lê-los (no GitHub ou no Jupyter) sem
@@ -55,7 +58,7 @@ troque `data/avaliacao/atendimentos.csv` por atendimentos seus, no mesmo formato
 | Intermediário | [06](notebooks/06_d1_omni_extracao.ipynb) | Extrair campos com `text`, `number` e `date` | Extração aponta um trecho, não gera texto; `found` baixo significa "não está lá". Só lê texto, não mídia |
 | Avançado | [07](notebooks/07_d1_avaliacao.ipynb) | Avaliar com dados rotulados: acurácia, confusão, calibração (ECE) e limiar escolhido em `dev`, reportado em `teste` | `equipe` 96,7%, `reembolso` 95,0%, `urgencia` 61,7% (120 mensagens sintéticas) |
 | Avançado | [08](notebooks/08_d1_urgencia.ipynb) | Melhorar a pergunta de urgência: descrever os níveis, readouts, cortes próprios, perguntar sozinha ou junto | Descrever os níveis: 58,3% → 76,7%. ECE 0,033 sozinha contra 0,170 junto das outras perguntas |
-| Avançado | [09](notebooks/09_d1_baseline.ipynb) | Comparar o d1 com TF-IDF e embeddings num holdout novo: diferença pareada com IC, calibração e custo operacional (latência, VRAM, R$ por mil) | `equipe` e `reembolso`: empate técnico com embeddings + LR; `urgencia`: d1 79,2% contra 61% a 64% dos baselines; na GPU o d1 é ~8× mais lento e ~40× mais caro que os embeddings |
+| Avançado | [09](notebooks/09_d1_baseline.ipynb) | Comparar o d1 com TF-IDF e embeddings num holdout novo: diferença pareada com IC, calibração e custo operacional (latência, VRAM, R$ por mil) | `equipe` e `reembolso`: empate técnico com embeddings + LR (que, com o `alpha` escolhido pela log-loss, também calibram melhor); `urgencia`: d1 79,2% contra 61% a 64% dos baselines; na GPU o d1 é ~8× mais lento e ~40× mais caro que os embeddings |
 
 Três ideias atravessam o tutorial:
 - **Confiança normalizada não é probabilidade.** Calibre sobre a probabilidade real.
@@ -95,7 +98,7 @@ ela grava pelo microfone e **sobrescreve** o arquivo; só esse caso precisa do `
 Os notebooks carregam os modelos com `trust_remote_code=True`, que **executa o Python publicado junto
 com o modelo**. Por isso `dm-baixar` fixa o commit de cada repositório (`revisoes.json`), e o código
 executado é sempre o mesmo. `revisoes.json` guarda também o `sha256` de cada `.py` e do `config.json`
-(o `auto_map` dele pode apontar para código de outro repositório), e `carregar_modelo` confere esses hashes
+(o `auto_map` dele pode apontar para código de outro repositório), e `carregar_modelo` (ou, nos notebooks 01, 02 e 06, a célula com `verificar`) confere esses hashes
 antes de carregar: se `models/` tiver uma versão antiga ou um arquivo alterado, ele para com um erro e
 manda baixar de novo (`uv run dm-baixar <nome>`). Os pesos não são conferidos, pois não executam código.
 
