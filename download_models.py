@@ -17,7 +17,7 @@ from huggingface_hub import snapshot_download
 # Para atualizar: confira o novo commit em huggingface.co/<repo>/commits/main, leia o diff do código
 # e troque o hash aqui.
 MODELOS = {
-    "d1-2b": ("LiquidAI/d1-2B", "8d1a2371d74692795ed438fef5c425f2978c80f0"),            # notebooks 01 e 02 (texto)
+    "d1-2b": ("LiquidAI/d1-2B", "8d1a2371d74692795ed438fef5c425f2978c80f0"),            # notebooks 01, 02, 07 e 08 (texto)
     "d1-omni-2b": ("LiquidAI/d1-Omni-2B", "a0b7ef8eb06a45718a171cf08ac774a5d34432b8"),  # notebooks 03 a 06 (áudio, imagem e texto)
 }
 PASTA = Path(__file__).resolve().parent / "models"
